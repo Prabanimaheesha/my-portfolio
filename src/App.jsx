@@ -12,10 +12,12 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import Toast from './components/Toast'
+import CommandPalette from './components/CommandPalette'
 
 export default function App() {
   const [toastVisible, setToastVisible] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
   const toastTimerRef = useRef(null)
 
   useEffect(() => {
@@ -26,6 +28,19 @@ export default function App() {
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setPaletteOpen((prev) => !prev)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
   const handleCopyEmail = useCallback(async () => {
@@ -70,7 +85,7 @@ export default function App() {
     <div className="relative min-h-screen bg-[#0F0D0E] text-[#F4F4F5]">
       <CursorSpotlight />
       <ScrollProgress />
-      <Navbar />
+      <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
       <main className="relative z-10">
         <Hero onCopyEmail={handleCopyEmail} />
         <About />
@@ -85,6 +100,11 @@ export default function App() {
         message="Email copied to clipboard!"
         visible={toastVisible}
         raised={showBackToTop}
+      />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onCopyEmail={handleCopyEmail}
       />
     </div>
   )
