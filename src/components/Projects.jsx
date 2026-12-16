@@ -1,9 +1,20 @@
-import { ExternalLink, Github, FolderGit2 } from 'lucide-react'
+import { useState } from 'react'
+import { ExternalLink, Github, FolderGit2, ArrowUpRight } from 'lucide-react'
 import { PROJECTS } from '../data/portfolio'
 import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
+import ProjectModal from './ProjectModal'
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null)
+
+  const handleCardKeyDown = (event, project) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      setSelectedProject(project)
+    }
+  }
+
   return (
     <section
       id="projects"
@@ -14,14 +25,19 @@ export default function Projects() {
           <SectionHeading
             index="03 / Projects"
             title="Featured Projects"
-            subtitle="A selection of recent work showcasing full-stack architecture, clean interfaces, and practical problem solving."
+            subtitle="A selection of recent work showcasing full-stack architecture, clean interfaces, and practical problem solving. Click any project to inspect full details."
           />
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((project) => (
               <article
                 key={project.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#2A2125] bg-[#181416] transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_28px_-4px_rgba(225,29,72,0.24)]"
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => handleCardKeyDown(e, project)}
+                aria-label={`View details for ${project.title}`}
+                className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#2A2125] bg-[#181416] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_28px_-4px_rgba(225,29,72,0.24)] focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
               >
                 {/* Image or Visual Placeholder */}
                 <div className="relative aspect-video w-full overflow-hidden border-b border-[#2A2125] bg-[#0F0D0E]">
@@ -75,30 +91,39 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {/* Links */}
-                  <div className="mt-6 flex items-center gap-4 border-t border-[#2A2125] pt-4">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#D4D4D8] transition-colors hover:text-[#FB7185]"
-                      >
-                        <Github className="h-4 w-4" />
-                        GitHub
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#D4D4D8] transition-colors hover:text-[#FB7185]"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        Live Demo
-                      </a>
-                    )}
+                  {/* Links + View Details Trigger */}
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#2A2125] pt-4">
+                    <div className="flex items-center gap-4">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#D4D4D8] transition-colors hover:text-[#FB7185]"
+                        >
+                          <Github className="h-4 w-4" />
+                          GitHub
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#D4D4D8] transition-colors hover:text-[#FB7185]"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          Live Demo
+                        </a>
+                      )}
+                    </div>
+
+                    <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#FB7185] transition-transform group-hover:translate-x-0.5">
+                      View Details
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
                   </div>
                 </div>
               </article>
@@ -106,6 +131,11 @@ export default function Projects() {
           </div>
         </Reveal>
       </div>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   )
 }

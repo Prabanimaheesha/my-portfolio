@@ -19,11 +19,44 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    scrollbar-width: thin;
+    scrollbar-color: #881337 #0F0D0E;
   }
 
   body {
     background-color: #0F0D0E;
     color: #F4F4F5;
+  }
+
+  ::selection {
+    background-color: #BE123C;
+    color: #FFFFFF;
+  }
+
+  ::-moz-selection {
+    background-color: #BE123C;
+    color: #FFFFFF;
+  }
+
+  /* Sleek dark charcoal scrollbar with subtle burgundy thumb */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0F0D0E;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #6B112D;
+    border-radius: 9999px;
+    border: 2px solid #0F0D0E;
+    transition: background-color 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #BE123C;
   }
 }
 

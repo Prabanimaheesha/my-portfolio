@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PERSONAL_INFO } from './data/portfolio'
+import CursorSpotlight from './components/CursorSpotlight'
 import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -9,11 +10,23 @@ import Projects from './components/Projects'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import BackToTop from './components/BackToTop'
 import Toast from './components/Toast'
 
 export default function App() {
   const [toastVisible, setToastVisible] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const toastTimerRef = useRef(null)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 300)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const handleCopyEmail = useCallback(async () => {
     const email = PERSONAL_INFO.email
@@ -55,6 +68,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0F0D0E] text-[#F4F4F5]">
+      <CursorSpotlight />
       <ScrollProgress />
       <Navbar />
       <main>
@@ -66,7 +80,12 @@ export default function App() {
         <Contact onCopyEmail={handleCopyEmail} />
       </main>
       <Footer />
-      <Toast message="Email copied to clipboard!" visible={toastVisible} />
+      <BackToTop visible={showBackToTop} />
+      <Toast
+        message="Email copied to clipboard!"
+        visible={toastVisible}
+        raised={showBackToTop}
+      />
     </div>
   )
 }
