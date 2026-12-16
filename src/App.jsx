@@ -67,11 +67,11 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#0F0D0E] text-[#F4F4F5]">
+    <div className="relative min-h-screen bg-[#0F0D0E] text-[#F4F4F5]">
       <CursorSpotlight />
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Hero onCopyEmail={handleCopyEmail} />
         <About />
         <Skills />

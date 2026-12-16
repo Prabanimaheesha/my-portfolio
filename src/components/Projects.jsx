@@ -37,7 +37,7 @@ export default function Projects() {
                 onClick={() => setSelectedProject(project)}
                 onKeyDown={(e) => handleCardKeyDown(e, project)}
                 aria-label={`View details for ${project.title}`}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#2A2125] bg-[#181416] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_28px_-4px_rgba(225,29,72,0.24)] focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
+                className="torch-card group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#2A2125] bg-[#181416] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_28px_-4px_rgba(225,29,72,0.24)] focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
               >
                 {/* Image or Visual Placeholder */}
                 <div className="relative aspect-video w-full overflow-hidden border-b border-[#2A2125] bg-[#0F0D0E]">

@@ -66,6 +66,93 @@
   background-size: 28px 28px;
 }
 
+/* Torch-revealed subtle architectural grid (hidden except where flashlight shines) */
+.torch-grid-layer {
+  background-image:
+    linear-gradient(to right, rgba(251, 113, 133, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 113, 133, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(255, 228, 230, 0.28) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, -0.5px -0.5px;
+  -webkit-mask-image: radial-gradient(
+    320px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+    black 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    320px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+    black 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 100%
+  );
+}
+
+/* Dual-layer focused torch / flashlight beam */
+.torch-beam-layer {
+  background:
+    radial-gradient(
+      220px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+      rgba(251, 113, 133, 0.16),
+      transparent 100%
+    ),
+    radial-gradient(
+      550px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+      rgba(225, 29, 72, 0.14),
+      rgba(136, 19, 55, 0.05) 55%,
+      transparent 100%
+    );
+}
+
+/* Interactive torch-illuminated card border & surface sheen */
+.torch-card {
+  position: relative;
+}
+
+.torch-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: radial-gradient(
+    280px circle at var(--card-x, -999px) var(--card-y, -999px),
+    rgba(251, 113, 133, 0.85),
+    rgba(225, 29, 72, 0.45) 42%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: var(--torch-opacity, 0);
+  transition: opacity 0.35s ease;
+  z-index: 20;
+}
+
+.torch-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--card-x, -999px) var(--card-y, -999px),
+    rgba(251, 113, 133, 0.12),
+    rgba(225, 29, 72, 0.055) 45%,
+    transparent 75%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: var(--torch-opacity, 0);
+  transition: opacity 0.35s ease;
+  z-index: 10;
+}
+
 /* Subtle blinking rose-crimson cursor for Hero typewriter */
 @keyframes caret-blink {
   0%, 49% {
@@ -117,5 +204,10 @@
   .text-luxury-shimmer {
     animation: none;
     background-position: 50% 50%;
+  }
+
+  .torch-card::before,
+  .torch-card::after {
+    display: none;
   }
 }

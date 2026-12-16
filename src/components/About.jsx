@@ -20,7 +20,7 @@ export default function About() {
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Short Bio */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-[#2A2125] bg-[#181416] p-7 sm:p-8">
+              <div className="torch-card rounded-2xl border border-[#2A2125] bg-[#181416] p-7 sm:p-8">
                 <div className="mb-5 flex items-center gap-2.5 text-sm font-semibold text-[#F4F4F5]">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E11D48]/25 bg-[#881337]/30 text-[#FB7185]">
                     <User className="h-4 w-4" />
@@ -55,7 +55,7 @@ export default function About() {
 
             {/* Education */}
             <div className="lg:col-span-5">
-              <div className="h-full rounded-2xl border border-[#2A2125] bg-[#181416] p-7 sm:p-8">
+              <div className="torch-card h-full rounded-2xl border border-[#2A2125] bg-[#181416] p-7 sm:p-8">
                 <div className="mb-6 flex items-center gap-2.5 text-sm font-semibold text-[#F4F4F5]">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E11D48]/25 bg-[#881337]/30 text-[#FB7185]">
                     <GraduationCap className="h-4 w-4" />

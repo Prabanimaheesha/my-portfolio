@@ -45,7 +45,7 @@ export default function Contact({ onCopyEmail }) {
             <button
               type="button"
               onClick={handleCopy}
-              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#2A2125] bg-[#181416] p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_26px_-4px_rgba(225,29,72,0.22)]"
+              className="torch-card group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#2A2125] bg-[#181416] p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_26px_-4px_rgba(225,29,72,0.22)]"
             >
               <div className="flex w-full items-center justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E11D48]/25 bg-[#881337]/30 text-[#FB7185] transition-colors group-hover:border-[#E11D48]/60 group-hover:bg-[#881337]/50">
@@ -85,7 +85,7 @@ export default function Contact({ onCopyEmail }) {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-[#2A2125] bg-[#181416] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_26px_-4px_rgba(225,29,72,0.22)]"
+                  className="torch-card group flex flex-col justify-between rounded-2xl border border-[#2A2125] bg-[#181416] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_26px_-4px_rgba(225,29,72,0.22)]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E11D48]/25 bg-[#881337]/30 text-[#FB7185] transition-colors group-hover:border-[#E11D48]/60 group-hover:bg-[#881337]/50">

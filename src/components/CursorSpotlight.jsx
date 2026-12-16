@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function CursorSpotlight() {
   const [enabled, setEnabled] = useState(false)
-  const overlayRef = useRef(null)
 
   useEffect(() => {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches
@@ -16,60 +15,86 @@ export default function CursorSpotlight() {
 
     setEnabled(true)
 
+    const root = document.documentElement
     let rafId = null
-    let targetX = -1000
-    let targetY = -1000
-    let hasMoved = false
+    let pointerX = -1000
+    let pointerY = -1000
+    let isActive = false
 
-    const applyPosition = () => {
-      if (overlayRef.current) {
-        overlayRef.current.style.setProperty('--spot-x', `${targetX}px`)
-        overlayRef.current.style.setProperty('--spot-y', `${targetY}px`)
-        if (hasMoved) {
-          overlayRef.current.style.opacity = '1'
-        }
+    const updateTorch = () => {
+      root.style.setProperty('--mouse-x', `${pointerX}px`)
+      root.style.setProperty('--mouse-y', `${pointerY}px`)
+      root.style.setProperty('--torch-opacity', isActive ? '1' : '0')
+
+      const cards = document.querySelectorAll('.torch-card')
+      for (let i = 0; i < cards.length; i += 1) {
+        const card = cards[i]
+        const rect = card.getBoundingClientRect()
+        card.style.setProperty('--card-x', `${pointerX - rect.left}px`)
+        card.style.setProperty('--card-y', `${pointerY - rect.top}px`)
       }
+
       rafId = null
     }
 
-    const handleMouseMove = (event) => {
-      targetX = event.clientX
-      targetY = event.clientY
-      hasMoved = true
+    const scheduleUpdate = () => {
       if (rafId === null) {
-        rafId = window.requestAnimationFrame(applyPosition)
+        rafId = window.requestAnimationFrame(updateTorch)
+      }
+    }
+
+    const handleMouseMove = (event) => {
+      pointerX = event.clientX
+      pointerY = event.clientY
+      isActive = true
+      scheduleUpdate()
+    }
+
+    const handleScroll = () => {
+      if (isActive) {
+        scheduleUpdate()
       }
     }
 
     const handleMouseLeave = () => {
-      if (overlayRef.current) {
-        overlayRef.current.style.opacity = '0'
-      }
+      isActive = false
+      scheduleUpdate()
     }
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
+    window.addEventListener('scroll', handleScroll, { passive: true })
     document.addEventListener('mouseleave', handleMouseLeave)
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('scroll', handleScroll)
       document.removeEventListener('mouseleave', handleMouseLeave)
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId)
       }
+      root.style.removeProperty('--mouse-x')
+      root.style.removeProperty('--mouse-y')
+      root.style.removeProperty('--torch-opacity')
     }
   }, [])
 
   if (!enabled) return null
 
   return (
-    <div
-      ref={overlayRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 opacity-0 transition-opacity duration-500"
-      style={{
-        background:
-          'radial-gradient(560px circle at var(--spot-x, -1000px) var(--spot-y, -1000px), rgba(225, 29, 72, 0.075), rgba(136, 19, 55, 0.045) 42%, transparent 72%)',
-      }}
-    />
+    <>
+      {/* Torch-revealed subtle architectural grid across the dark canvas */}
+      <div
+        aria-hidden="true"
+        className="torch-grid-layer pointer-events-none fixed inset-0 z-0 transition-opacity duration-500"
+        style={{ opacity: 'var(--torch-opacity, 0)' }}
+      />
+
+      {/* Two-layer realistic torch / flashlight beam */}
+      <div
+        aria-hidden="true"
+        className="torch-beam-layer pointer-events-none fixed inset-0 z-30 mix-blend-screen transition-opacity duration-500"
+        style={{ opacity: 'var(--torch-opacity, 0)' }}
+      />
+    </>
   )
 }
