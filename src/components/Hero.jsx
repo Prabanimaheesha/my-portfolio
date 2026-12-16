@@ -65,10 +65,10 @@ export default function Hero({ onCopyEmail }) {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-28 lg:py-32">
-        <div className="flex flex-col-reverse items-center gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+      <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:py-28">
+        <div className="flex flex-col-reverse items-center gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12 xl:gap-16">
           {/* Left Column: Intro & CTAs */}
-          <div className="w-full max-w-2xl">
+          <div className="w-full max-w-2xl lg:max-w-xl lg:flex-1">
             {/* Status badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E11D48]/30 bg-[#881337]/25 px-3.5 py-1.5 text-xs font-medium text-[#FECDD3]">
               <span className="relative flex h-2 w-2">
@@ -79,7 +79,7 @@ export default function Hero({ onCopyEmail }) {
             </div>
 
             {/* Name with Luxury Metallic Rose-Crimson Shimmer */}
-            <h1 className="text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight text-[#F4F4F5] sm:text-5xl xl:text-6xl">
               Hi, I&apos;m{' '}
               <span className="text-luxury-shimmer inline-block">
                 {PERSONAL_INFO.name}
@@ -170,14 +170,14 @@ export default function Hero({ onCopyEmail }) {
             <div className="group relative">
               {/* Subtle ambient burgundy/crimson glow matching blazer & dark theme */}
               <div
-                className="pointer-events-none absolute -inset-2.5 rounded-full bg-gradient-to-tr from-[#881337]/55 via-[#E11D48]/30 to-[#FB7185]/15 opacity-80 blur-xl transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute -inset-3 rounded-full bg-gradient-to-tr from-[#881337]/55 via-[#E11D48]/30 to-[#FB7185]/15 opacity-80 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                 aria-hidden="true"
               />
 
               {/* Crisp glowing gradient border ring */}
-              <div className="relative rounded-full bg-gradient-to-tr from-[#881337] via-[#E11D48]/70 to-[#FB7185]/45 p-[2px] shadow-2xl shadow-[#881337]/30">
-                <div className="rounded-full bg-[#0F0D0E] p-1.5">
-                  <div className="h-52 w-52 overflow-hidden rounded-full border border-[#2A2125] bg-[#181416] sm:h-64 sm:w-64 lg:h-72 lg:w-72 xl:h-80 xl:w-80">
+              <div className="relative rounded-full bg-gradient-to-tr from-[#881337] via-[#E11D48]/70 to-[#FB7185]/45 p-[2.5px] shadow-2xl shadow-[#881337]/35">
+                <div className="rounded-full bg-[#0F0D0E] p-2">
+                  <div className="h-64 w-64 overflow-hidden rounded-full border border-[#2A2125] bg-[#181416] md:h-80 md:w-80 lg:h-[400px] lg:w-[400px]">
                     <img
                       src={PERSONAL_INFO.profileImage}
                       alt={`${PERSONAL_INFO.name} portrait`}
