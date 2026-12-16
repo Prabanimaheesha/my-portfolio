@@ -1,0 +1,161 @@
+/**
+ * Centralized portfolio content.
+ * Replace these placeholder values with your own details.
+ */
+
+export const PERSONAL_INFO = {
+  name: 'PRABANI DISSANAYAKE',
+  initials: 'D.M',
+  role: 'Computer Science Undergraduate | Aspiring AI / QA / PM Intern',
+  location: 'Colombo, Sri Lanka',
+  availability: 'Open to opportunities',
+  shortIntro:
+    'Passionate about building user-friendly software, exploring modern tech, and delivering quality digital products.',
+  cvUrl: '/cv.pdf', // Replace public/cv.pdf with your actual resume
+  cvFileName: 'Your_Name_CV.pdf',
+  email: 'you@example.com',
+  githubUrl: 'https://github.com/Prabanimaheesha',
+  githubHandle: '@PrabaniMeheesha',
+  linkedinUrl: 'https://www.linkedin.com/in/prabani-dissanayake/',
+  linkedinHandle: 'in/prabani-dissanayake',
+}
+
+export const NAV_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Contact', href: '#contact' },
+]
+
+export const ABOUT_INFO = {
+  bio: [
+    'I’m an undergraduate at Uva Wellassa University of Sri Lanka who thrives at the intersection of technology, quality, and strategy—bridging the gap between writing clean code and delivering products people actually trust.',
+    'Whether I’m exploring AI-driven solutions, catching edge cases through structured QA testing, or keeping workflows organized with Agile practices, I focus on turning complex ideas into reliable, user-friendly software. I’m currently seeking an internship where I can learn fast and add real value to a forward-thinking team.',
+  ],
+  highlights: [
+    { label: 'Focus', value: 'AI, QA & Project Management' },
+    { label: 'Experience', value: 'Seeking Internships' },
+    { label: 'Location', value: 'Sri Lanka (On-site / Hybrid)' },
+  ],
+  education: [
+    {
+      degree: 'B.S. in Computer Science',
+      institution: 'Uva Wellassa University of Sri Lanka',
+      period: '2023 – Present',
+      details:
+        'Relevant coursework: Python, SQL, JavaScript, C, Object-Oriented Programming, Software Architecture (MVC/MVVM), and Software Quality Assurance.',
+    },
+
+  ],
+}
+
+export const SKILL_CATEGORIES = [
+  {
+    title: 'Programming Languages',
+    icon: 'Layout',
+    skills: [
+      'Python',
+      'SQL',
+      'JavaScript',
+      'Tailwind CSS',
+      'HTML5 & CSS3',
+      'Next.js',
+      'C',
+    ],
+  },
+  {
+    title: 'Web & Software Concepts:',
+    icon: 'Server',
+    skills: [
+      'MVC & MVVM',
+      'React',
+      'OOP',
+    ],
+  },
+  {
+    title: 'QA & Project Management:',
+    icon: 'Database',
+    skills: [
+      'Manual & Functional Testing',
+      'Decision Table Testing',
+      'Agile / Scrum',
+      'Product Requirements Document',
+    ],
+  },
+  {
+    title: 'Tools & Workflow',
+    icon: 'Wrench',
+    skills: [
+      'Git & GitHub',
+      'CI/CD (GitHub Actions)',
+      'Linux / CLI',
+      'Vercel',
+      'Figma',
+      'Agile / Scrum',
+    ],
+  },
+]
+
+export const PROJECTS = [
+  {
+    id: 'project-1',
+    title: 'LIMATA — AI & AR Furniture E-Commerce Platform',
+    description:
+      'A full-stack e-commerce platform featuring 3D/WebAR furniture visualization and AI-assisted room spatial analysis (YOLOv8 & MiDaS). Contributed to JWT authentication, shopping cart & order placement, customer reviews, and the intelligent furniture placement suggestion system.',
+    imageLabel: 'LIMATA Storefront & AI Spatial Analysis',
+    imageUrl: '', // Optional: add an image URL or import from src/assets/
+    accent: 'rom-emerald-500/20 via-teal-500/10 to-slate-900',
+    techStack: ['Next.js', 'Node.js', 'FastAPI', 'YOLOv8', 'PostgreSQL', 'WebXR',],
+    githubUrl: 'https://github.com/Prabanimaheesha/LIMATA',
+    liveUrl: '',
+  },
+  {
+    id: 'project-2',
+    title: 'SafeStay.lk — Boarding House Management System',
+    description:
+      'A centralized web platform connecting university students with verified boarding houses. Designed and implemented the real-time room availability checking, online booking backend logic, and the student dashboard.',
+    imageLabel: 'SafeStay.lk Accommodation Dashboard',
+    imageUrl: '',
+    accent: 'from-sky-500/20 via-blue-500/10 to-slate-900',
+    techStack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'HTML5 & CSS'],
+    githubUrl: 'https://github.com/yourusername/finpulse',
+    liveUrl: '',
+  },
+  {
+    id: 'project-3',
+    title: 'Personal Developer Portfolio',
+    description:
+      'A modern, responsive personal portfolio website built with a modular React architecture to showcase software engineering, AI, and QA projects with seamless CV download and contact integration..',
+    imageLabel: 'Portfolio Website Preview',
+    imageUrl: '',
+    accent: 'from-cyan-500/20 via-emerald-500/10 to-slate-900',
+    techStack: ['React', 'Tailwind CSS', 'Vercel', 'Vite'],
+    githubUrl: 'https://github.com/Prabanimaheesha/my-portfolio',
+    liveUrl: '',
+  },
+]
+
+export const CERTIFICATIONS = [
+  {
+    title: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    date: '2025',
+    credentialId: 'CRED-ID-12345',
+    credentialUrl: 'https://aws.amazon.com/certification/',
+  },
+  {
+    title: 'Meta Front-End Developer Professional Certificate',
+    issuer: 'Coursera / Meta',
+    date: '2024',
+    credentialId: 'CRED-ID-67890',
+    credentialUrl: 'https://www.coursera.org/',
+  },
+  {
+    title: 'Google UX Design / Cloud Digital Leader',
+    issuer: 'Google',
+    date: '2024',
+    credentialId: 'CRED-ID-54321',
+    credentialUrl: 'https://cloud.google.com/certification',
+  },
+]
