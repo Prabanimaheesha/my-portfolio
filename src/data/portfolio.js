@@ -7,6 +7,11 @@ export const PERSONAL_INFO = {
   name: 'PRABANI DISSANAYAKE',
   initials: 'D.M',
   role: 'Computer Science Undergraduate | Aspiring AI / QA / PM Intern',
+  typingRoles: [
+    'Aspiring AI Engineer',
+    'Software QA Enthusiast',
+    'Aspiring Project Manager',
+  ],
   location: 'Colombo, Sri Lanka',
   availability: 'Open to opportunities',
   shortIntro:

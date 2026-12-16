@@ -1,6 +1,7 @@
 import { GraduationCap, Calendar, User } from 'lucide-react'
 import { ABOUT_INFO } from '../data/portfolio'
 import SectionHeading from './SectionHeading'
+import Reveal from './Reveal'
 
 export default function About() {
   return (
@@ -9,13 +10,14 @@ export default function About() {
       className="scroll-mt-20 border-b border-slate-800/60 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading
-          index="01 / About"
-          title="About Me"
-          subtitle="A quick snapshot of my background, engineering mindset, and academic foundation."
-        />
+        <Reveal>
+          <SectionHeading
+            index="01 / About"
+            title="About Me"
+            subtitle="A quick snapshot of my background, engineering mindset, and academic foundation."
+          />
 
-        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="grid gap-10 lg:grid-cols-12">
           {/* Short Bio */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-slate-800/80 bg-slate-900/50 p-7 sm:p-8">
@@ -91,7 +93,8 @@ export default function About() {
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

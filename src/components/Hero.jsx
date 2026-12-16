@@ -1,7 +1,57 @@
+import { useEffect, useState } from 'react'
 import { ArrowRight, Download, MapPin, Github, Linkedin, Mail } from 'lucide-react'
 import { PERSONAL_INFO } from '../data/portfolio'
 
-export default function Hero() {
+const DEFAULT_TYPING_ROLES = [
+  'Aspiring AI Engineer',
+  'Software QA Enthusiast',
+  'Aspiring Project Manager',
+]
+
+export default function Hero({ onCopyEmail }) {
+  const roles = PERSONAL_INFO.typingRoles?.length
+    ? PERSONAL_INFO.typingRoles
+    : DEFAULT_TYPING_ROLES
+
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [displayedText, setDisplayedText] = useState(roles[0])
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReducedMotion) {
+      setDisplayedText(roles[0])
+      return
+    }
+
+    const currentRole = roles[roleIndex]
+    let timeoutId
+
+    if (!isDeleting && displayedText === currentRole) {
+      // Pause cleanly at full phrase before deleting
+      timeoutId = setTimeout(() => setIsDeleting(true), 1800)
+    } else if (isDeleting && displayedText === '') {
+      // Move to the next role after brief pause
+      timeoutId = setTimeout(() => {
+        setIsDeleting(false)
+        setRoleIndex((prev) => (prev + 1) % roles.length)
+      }, 320)
+    } else if (isDeleting) {
+      timeoutId = setTimeout(() => {
+        setDisplayedText((prev) => prev.slice(0, -1))
+      }, 40)
+    } else {
+      timeoutId = setTimeout(() => {
+        setDisplayedText(currentRole.slice(0, displayedText.length + 1))
+      }, 70)
+    }
+
+    return () => clearTimeout(timeoutId)
+  }, [displayedText, isDeleting, roleIndex, roles])
+
   return (
     <section
       id="top"
@@ -30,16 +80,27 @@ export default function Hero() {
               {PERSONAL_INFO.availability}
             </div>
 
-            {/* Name & Role */}
+            {/* Name */}
             <h1 className="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl">
               Hi, I&apos;m{' '}
               <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
                 {PERSONAL_INFO.name}
               </span>
             </h1>
-            <p className="mt-4 text-xl font-medium text-slate-300 sm:text-2xl">
-              {PERSONAL_INFO.role}
-            </p>
+
+            {/* Typewriter Role Subtitle (dedicated line prevents wrapping/layout shift) */}
+            <div className="mt-4 space-y-1">
+              <p className="text-lg font-medium text-slate-300 sm:text-xl">
+                Computer Science Undergraduate
+              </p>
+              <p className="flex min-h-[1.75rem] items-center font-mono text-base font-medium text-emerald-400 sm:min-h-[2rem] sm:text-lg">
+                <span>{displayedText || '\u200B'}</span>
+                <span
+                  className="animate-caret-blink ml-0.5 inline-block h-[1.15em] w-[2px] rounded-full bg-emerald-400"
+                  aria-hidden="true"
+                />
+              </p>
+            </div>
 
             {/* Short Intro */}
             <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
@@ -56,7 +117,7 @@ export default function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-950"
+                className="group inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-400 hover:shadow-emerald-500/30 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-950"
               >
                 View Projects
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -65,40 +126,44 @@ export default function Hero() {
               <a
                 href={PERSONAL_INFO.cvUrl}
                 download={PERSONAL_INFO.cvFileName}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 transition-all hover:border-slate-600 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-950"
               >
                 <Download className="h-4 w-4 text-emerald-400" />
                 Download CV
               </a>
             </div>
 
-            {/* Quick Social Links */}
-            <div className="mt-10 flex items-center gap-5 border-t border-slate-800/80 pt-7">
+            {/* Social Icon Links directly below CTAs */}
+            <div className="mt-6 flex items-center gap-3">
               <a
                 href={PERSONAL_INFO.githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub profile"
-                className="text-slate-400 transition-colors hover:text-emerald-400"
+                title="GitHub"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800/90 bg-slate-900/70 text-slate-400 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-400 hover:shadow-[0_0_16px_-2px_rgba(16,185,129,0.3)]"
               >
-                <Github className="h-5 w-5" />
+                <Github className="h-4 w-4" />
               </a>
               <a
                 href={PERSONAL_INFO.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
-                className="text-slate-400 transition-colors hover:text-emerald-400"
+                title="LinkedIn"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800/90 bg-slate-900/70 text-slate-400 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-400 hover:shadow-[0_0_16px_-2px_rgba(16,185,129,0.3)]"
               >
-                <Linkedin className="h-5 w-5" />
+                <Linkedin className="h-4 w-4" />
               </a>
-              <a
-                href={`mailto:${PERSONAL_INFO.email}`}
-                aria-label="Send email"
-                className="text-slate-400 transition-colors hover:text-emerald-400"
+              <button
+                type="button"
+                onClick={onCopyEmail}
+                aria-label="Copy email address"
+                title={`Copy ${PERSONAL_INFO.email}`}
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-800/90 bg-slate-900/70 text-slate-400 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-400 hover:shadow-[0_0_16px_-2px_rgba(16,185,129,0.3)]"
               >
-                <Mail className="h-5 w-5" />
-              </a>
+                <Mail className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
