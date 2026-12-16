@@ -39,19 +39,30 @@ export default function Projects() {
                 aria-label={`View details for ${project.title}`}
                 className="torch-card group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#2A2125] bg-[#181416] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_28px_-4px_rgba(225,29,72,0.24)] focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
               >
-                {/* Image or Visual Placeholder */}
-                <div className="relative aspect-video w-full overflow-hidden border-b border-[#2A2125] bg-[#0F0D0E]">
+                {/* Top Cover Image Preview */}
+                <div className="relative h-48 w-full overflow-hidden rounded-t-2xl border-b border-[#2A2125] bg-[#0F0D0E]">
                   {project.imageUrl ? (
-                    <img
-                      src={project.imageUrl}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+                    <>
+                      <img
+                        src={project.imageUrl}
+                        alt={project.title}
+                        loading="lazy"
+                        className="h-48 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                      {/* Subtle dark vignette overlay blending smoothly into the card */}
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181416]/90 via-[#0F0D0E]/20 to-[#0F0D0E]/30 transition-opacity duration-500 group-hover:opacity-75"
+                        aria-hidden="true"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5"
+                        aria-hidden="true"
+                      />
+                    </>
                   ) : (
                     <div
                       className={`flex h-full w-full flex-col justify-between bg-gradient-to-br ${project.accent} p-4`}
                     >
-                      {/* Minimalist browser chrome dots */}
                       <div className="flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-[#3F2E35]" />
                         <span className="h-2.5 w-2.5 rounded-full bg-[#3F2E35]" />

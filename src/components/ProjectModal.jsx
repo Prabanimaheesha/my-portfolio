@@ -46,13 +46,19 @@ export default function ProjectModal({ project, onClose }) {
         </button>
 
         {/* Preview Area */}
-        <div className="relative aspect-video w-full overflow-hidden border-b border-[#2A2125] bg-[#0F0D0E]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-t-2xl border-b border-[#2A2125] bg-[#0F0D0E]">
           {project.imageUrl ? (
-            <img
-              src={project.imageUrl}
-              alt={project.title}
-              className="h-full w-full object-cover"
-            />
+            <>
+              <img
+                src={project.imageUrl}
+                alt={project.title}
+                className="h-full w-full object-cover"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181416]/80 via-transparent to-[#0F0D0E]/30"
+                aria-hidden="true"
+              />
+            </>
           ) : (
             <div
               className={`flex h-full w-full flex-col justify-between bg-gradient-to-br ${project.accent} p-5`}

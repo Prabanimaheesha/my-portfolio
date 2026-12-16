@@ -110,7 +110,7 @@ export const PROJECTS = [
     description:
       'A full-stack e-commerce platform featuring 3D/WebAR furniture visualization and AI-assisted room spatial analysis (YOLOv8 & MiDaS). Contributed to JWT authentication, shopping cart & order placement, customer reviews, and the intelligent furniture placement suggestion system.',
     imageLabel: 'LIMATA Storefront & AI Spatial Analysis',
-    imageUrl: '', // Optional: add an image URL or import from src/assets/
+    imageUrl: '/limata.jpeg',
     accent: 'from-[#881337]/40 via-[#E11D48]/15 to-[#181416]',
     techStack: ['Next.js', 'Node.js', 'FastAPI', 'YOLOv8', 'PostgreSQL', 'WebXR',],
     githubUrl: 'https://github.com/Prabanimaheesha/LIMATA',
@@ -122,7 +122,7 @@ export const PROJECTS = [
     description:
       'A centralized web platform connecting university students with verified boarding houses. Designed and implemented the real-time room availability checking, online booking backend logic, and the student dashboard.',
     imageLabel: 'SafeStay.lk Accommodation Dashboard',
-    imageUrl: '',
+    imageUrl: '/safestay.jpeg',
     accent: 'from-[#9F1239]/35 via-[#881337]/20 to-[#181416]',
     techStack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'HTML5 & CSS'],
     githubUrl: 'https://github.com/yourusername/finpulse',
@@ -134,7 +134,7 @@ export const PROJECTS = [
     description:
       'A modern, responsive personal portfolio website built with a modular React architecture to showcase software engineering, AI, and QA projects with seamless CV download and contact integration..',
     imageLabel: 'Portfolio Website Preview',
-    imageUrl: '',
+    imageUrl: '/portfolio.png',
     accent: 'from-[#E11D48]/25 via-[#881337]/25 to-[#181416]',
     techStack: ['React', 'Tailwind CSS', 'Vercel', 'Vite'],
     githubUrl: 'https://github.com/Prabanimaheesha/my-portfolio',
