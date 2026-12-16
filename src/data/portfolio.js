@@ -13,6 +13,7 @@ export const PERSONAL_INFO = {
     'Passionate about building user-friendly software, exploring modern tech, and delivering quality digital products.',
   cvUrl: '/cv.pdf', // Replace public/cv.pdf with your actual resume
   cvFileName: 'Your_Name_CV.pdf',
+  profileImage: '/profile.jpeg', // Matches public/profile.jpeg (update if renamed to /profile.jpg)
   email: 'you@example.com',
   githubUrl: 'https://github.com/Prabanimaheesha',
   githubHandle: '@PrabaniMeheesha',
