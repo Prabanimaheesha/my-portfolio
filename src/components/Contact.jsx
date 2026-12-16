@@ -45,16 +45,16 @@ export default function Contact({ onCopyEmail }) {
             <button
               type="button"
               onClick={handleCopy}
-              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-800/80 bg-slate-900/50 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:bg-slate-900/85 hover:shadow-[0_0_24px_-4px_rgba(16,185,129,0.22)]"
+              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#2A2125] bg-[#181416] p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_26px_-4px_rgba(225,29,72,0.22)]"
             >
               <div className="flex w-full items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 transition-colors group-hover:border-emerald-400/50 group-hover:bg-emerald-500/20">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E11D48]/25 bg-[#881337]/30 text-[#FB7185] transition-colors group-hover:border-[#E11D48]/60 group-hover:bg-[#881337]/50">
                   <Mail className="h-5 w-5" />
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-950/70 px-2 py-1 font-mono text-[11px] text-slate-400 transition-colors group-hover:border-emerald-500/40 group-hover:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-md border border-[#2A2125] bg-[#0F0D0E]/90 px-2 py-1 font-mono text-[11px] text-[#A1A1AA] transition-colors group-hover:border-[#E11D48]/50 group-hover:text-[#FFE4E6]">
                   {copied ? (
                     <>
-                      <Check className="h-3 w-3 text-emerald-400" />
+                      <Check className="h-3 w-3 text-[#FB7185]" />
                       Copied
                     </>
                   ) : (
@@ -67,10 +67,10 @@ export default function Contact({ onCopyEmail }) {
               </div>
 
               <div className="mt-6 w-full">
-                <p className="font-mono text-xs text-slate-500 uppercase">
+                <p className="font-mono text-xs text-[#A1A1AA]/80 uppercase">
                   Email (Click to Copy)
                 </p>
-                <p className="mt-1 truncate text-sm font-medium text-slate-200 transition-colors group-hover:text-emerald-300">
+                <p className="mt-1 truncate text-sm font-medium text-[#F4F4F5] transition-colors group-hover:text-[#FFE4E6]">
                   {PERSONAL_INFO.email}
                 </p>
               </div>
@@ -85,20 +85,20 @@ export default function Contact({ onCopyEmail }) {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-slate-900/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:bg-slate-900/85 hover:shadow-[0_0_24px_-4px_rgba(16,185,129,0.22)]"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#2A2125] bg-[#181416] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_0_26px_-4px_rgba(225,29,72,0.22)]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 transition-colors group-hover:border-emerald-400/50 group-hover:bg-emerald-500/20">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E11D48]/25 bg-[#881337]/30 text-[#FB7185] transition-colors group-hover:border-[#E11D48]/60 group-hover:bg-[#881337]/50">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-slate-500 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-400" />
+                    <ArrowUpRight className="h-4 w-4 text-[#A1A1AA]/70 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FB7185]" />
                   </div>
 
                   <div className="mt-6">
-                    <p className="font-mono text-xs text-slate-500 uppercase">
+                    <p className="font-mono text-xs text-[#A1A1AA]/80 uppercase">
                       {item.label}
                     </p>
-                    <p className="mt-1 truncate text-sm font-medium text-slate-200 transition-colors group-hover:text-emerald-300">
+                    <p className="mt-1 truncate text-sm font-medium text-[#F4F4F5] transition-colors group-hover:text-[#FFE4E6]">
                       {item.value}
                     </p>
                   </div>
@@ -108,13 +108,13 @@ export default function Contact({ onCopyEmail }) {
           </div>
 
           {/* Direct Email Copy / Open Mail Bar */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/80 bg-slate-900/40 px-6 py-4">
-            <p className="text-sm text-slate-400">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#2A2125] bg-[#181416]/80 px-6 py-4">
+            <p className="text-sm text-[#A1A1AA]">
               Email address:{' '}
               <button
                 type="button"
                 onClick={handleCopy}
-                className="cursor-pointer font-mono text-slate-200 underline decoration-emerald-500/40 underline-offset-4 transition-colors hover:text-emerald-300 hover:decoration-emerald-400"
+                className="cursor-pointer font-mono text-[#F4F4F5] underline decoration-[#E11D48]/50 underline-offset-4 transition-colors hover:text-[#FFE4E6] hover:decoration-[#E11D48]"
               >
                 {PERSONAL_INFO.email}
               </button>
@@ -123,23 +123,23 @@ export default function Contact({ onCopyEmail }) {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-300"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2A2125] bg-[#0F0D0E] px-3.5 py-2 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#E11D48]/55 hover:text-[#FFE4E6]"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                    <Check className="h-3.5 w-3.5 text-[#FB7185]" />
                     Copied!
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5 text-slate-400" />
+                    <Copy className="h-3.5 w-3.5 text-[#A1A1AA]" />
                     Copy Email
                   </>
                 )}
               </button>
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E11D48]/40 bg-[#881337]/35 px-3.5 py-2 text-xs font-medium text-[#FFE4E6] transition-colors hover:border-[#E11D48] hover:bg-[#881337]/60"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Open Mail App

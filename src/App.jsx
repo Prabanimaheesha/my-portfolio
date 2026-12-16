@@ -54,7 +54,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-[#0F0D0E] text-[#F4F4F5]">
       <ScrollProgress />
       <Navbar />
       <main>

@@ -5,9 +5,9 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-slate-800/80 bg-slate-950">
+    <footer className="border-t border-[#2A2125] bg-[#0F0D0E]">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#A1A1AA]">
           &copy; {year} {PERSONAL_INFO.name}. Built with React &amp; Tailwind CSS.
         </p>
 
@@ -17,7 +17,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="text-slate-500 transition-colors hover:text-emerald-400"
+            className="text-[#A1A1AA] transition-colors hover:text-[#FB7185]"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -26,21 +26,21 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="text-slate-500 transition-colors hover:text-emerald-400"
+            className="text-[#A1A1AA] transition-colors hover:text-[#FB7185]"
           >
             <Linkedin className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
             aria-label="Email"
-            className="text-slate-500 transition-colors hover:text-emerald-400"
+            className="text-[#A1A1AA] transition-colors hover:text-[#FB7185]"
           >
             <Mail className="h-4 w-4" />
           </a>
           <a
             href="#top"
             aria-label="Back to top"
-            className="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition-colors hover:border-emerald-500/40 hover:text-emerald-400"
+            className="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#2A2125] bg-[#181416] text-[#A1A1AA] transition-colors hover:border-[#E11D48]/50 hover:text-[#FB7185]"
           >
             <ArrowUp className="h-4 w-4" />
           </a>

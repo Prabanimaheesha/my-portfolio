@@ -20,8 +20,8 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
         scrolled
-          ? 'border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md'
-          : 'border-b border-transparent bg-slate-950/60 backdrop-blur-sm'
+          ? 'border-b border-[#2A2125] bg-[#0F0D0E]/90 backdrop-blur-md'
+          : 'border-b border-transparent bg-[#0F0D0E]/65 backdrop-blur-sm'
       }`}
     >
       <nav
@@ -32,9 +32,9 @@ export default function Navbar() {
         <a
           href="#top"
           onClick={handleLinkClick}
-          className="group flex items-center gap-2.5 text-slate-100 transition-colors hover:text-emerald-400"
+          className="group flex items-center gap-2.5 text-[#F4F4F5] transition-colors hover:text-[#FB7185]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 transition-colors group-hover:border-emerald-400/60 group-hover:bg-emerald-500/20">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E11D48]/35 bg-[#881337]/30 text-[#FB7185] transition-colors group-hover:border-[#E11D48]/70 group-hover:bg-[#881337]/50">
             <Terminal className="h-4 w-4" />
           </span>
           <span className="font-mono text-sm font-semibold tracking-tight">
@@ -48,14 +48,14 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-slate-100"
+              className="rounded-lg px-3.5 py-2 text-sm font-medium text-[#A1A1AA] transition-colors hover:bg-[#181416] hover:text-[#F4F4F5]"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="ml-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300 transition-all hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-200"
+            className="ml-3 rounded-lg border border-[#E11D48]/45 bg-[#881337]/35 px-4 py-2 text-sm font-medium text-[#FFE4E6] transition-all hover:border-[#E11D48] hover:bg-[#881337]/60 hover:text-white"
           >
             Get in Touch
           </a>
@@ -65,7 +65,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 p-2 text-slate-300 transition-colors hover:border-slate-700 hover:text-slate-100 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-[#2A2125] bg-[#181416] p-2 text-[#D4D4D8] transition-colors hover:border-[#E11D48]/50 hover:text-[#F4F4F5] md:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -78,7 +78,7 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav"
-          className="border-t border-slate-800/80 bg-slate-950/95 px-6 pb-6 pt-3 backdrop-blur-md md:hidden"
+          className="border-t border-[#2A2125] bg-[#0F0D0E]/95 px-6 pb-6 pt-3 backdrop-blur-md md:hidden"
         >
           <div className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => (
@@ -86,7 +86,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={handleLinkClick}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800/70 hover:text-emerald-400"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#D4D4D8] transition-colors hover:bg-[#181416] hover:text-[#FB7185]"
               >
                 {link.label}
               </a>
