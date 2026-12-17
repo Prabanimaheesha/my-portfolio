@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { X, Github, ExternalLink, FolderGit2, Layers } from 'lucide-react'
+import { X, Github, ExternalLink, FolderGit2, Layers, CheckCircle2 } from 'lucide-react'
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -46,16 +46,28 @@ export default function ProjectModal({ project, onClose }) {
         </button>
 
         {/* Preview Area */}
-        <div className="relative aspect-video w-full overflow-hidden rounded-t-2xl border-b border-[#2A2125] bg-[#0F0D0E]">
+        <div
+          className={`relative aspect-video w-full overflow-hidden rounded-t-2xl border-b border-[#2A2125] ${
+            project.imageContainerBg || 'bg-[#0F0D0E]'
+          }`}
+        >
           {project.imageUrl ? (
             <>
               <img
                 src={project.imageUrl}
                 alt={project.title}
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${
+                  project.imageFit === 'contain'
+                    ? 'object-contain bg-[#0E1525] p-3 sm:p-4'
+                    : 'object-cover'
+                }`}
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181416]/80 via-transparent to-[#0F0D0E]/30"
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${
+                  project.imageFit === 'contain'
+                    ? 'from-[#181416]/50 via-transparent to-transparent'
+                    : 'from-[#181416]/80 via-transparent to-[#0F0D0E]/30'
+                }`}
                 aria-hidden="true"
               />
             </>
@@ -95,6 +107,26 @@ export default function ProjectModal({ project, onClose }) {
           <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
             {project.longDescription || project.description}
           </p>
+
+          {/* Key Highlights */}
+          {project.highlights?.length > 0 && (
+            <div className="mt-6">
+              <p className="mb-3 font-mono text-xs text-[#A1A1AA] uppercase">
+                Key Highlights
+              </p>
+              <ul className="space-y-2.5">
+                {project.highlights.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D4D4D8]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FB7185]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Tech Stack */}
           <div className="mt-6">

@@ -51,7 +51,7 @@ export default function CommandPalette({ open, onClose, onCopyEmail }) {
         group: 'Navigation',
         label: 'Featured Projects',
         hint: '#projects',
-        keywords: 'projects portfolio limata safestay work',
+        keywords: 'projects portfolio limata safestay fraudx ml machine learning work',
         icon: FolderGit2,
         action: () => {
           document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })

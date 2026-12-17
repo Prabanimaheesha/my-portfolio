@@ -77,18 +77,30 @@ function ProjectCard({ project, onSelect, tiltEnabled }) {
       className="torch-card group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#2A2125] bg-[#181416] text-left will-change-transform transition-all duration-300 hover:border-[#E11D48]/55 hover:bg-[#1E181B] hover:shadow-[0_14px_34px_-8px_rgba(225,29,72,0.26)] focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
     >
       {/* Top Cover Image Preview */}
-      <div className="relative h-48 w-full overflow-hidden rounded-t-2xl border-b border-[#2A2125] bg-[#0F0D0E]">
+      <div
+        className={`relative h-48 w-full overflow-hidden rounded-t-2xl border-b border-[#2A2125] ${
+          project.imageContainerBg || 'bg-[#0F0D0E]'
+        }`}
+      >
         {project.imageUrl ? (
           <>
             <img
               src={project.imageUrl}
               alt={project.title}
               loading="lazy"
-              className="h-48 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              className={`h-48 w-full transition-transform duration-500 ease-out ${
+                project.imageFit === 'contain'
+                  ? 'object-contain bg-[#0E1525] p-2 group-hover:scale-[1.03]'
+                  : 'object-cover group-hover:scale-105'
+              }`}
             />
             {/* Subtle dark vignette overlay blending smoothly into the card */}
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181416]/90 via-[#0F0D0E]/20 to-[#0F0D0E]/30 transition-opacity duration-500 group-hover:opacity-75"
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-t transition-opacity duration-500 ${
+                project.imageFit === 'contain'
+                  ? 'from-[#181416]/55 via-transparent to-transparent group-hover:opacity-60'
+                  : 'from-[#181416]/90 via-[#0F0D0E]/20 to-[#0F0D0E]/30 group-hover:opacity-75'
+              }`}
               aria-hidden="true"
             />
             <div
