@@ -19,7 +19,7 @@ export const PERSONAL_INFO = {
   cvUrl: '/cv.pdf', // Replace public/cv.pdf with your actual resume
   cvFileName: 'Your_Name_CV.pdf',
   profileImage: '/profile.jpeg', // Matches public/profile.jpeg (update if renamed to /profile.jpg)
-  email: 'you@example.com',
+  email: 'dmprabani001@gmail.com',
   githubUrl: 'https://github.com/Prabanimaheesha',
   githubHandle: '@PrabaniMeheesha',
   linkedinUrl: 'https://www.linkedin.com/in/prabani-dissanayake/',
