@@ -144,11 +144,11 @@ export const PROJECTS = [
 
 export const CERTIFICATIONS = [
   {
-    title: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    date: '2025',
+    title: 'AI Fundamentals: Foundations for Understanding AI',
+    issuer: 'IBM',
+    date: '2026',
     credentialId: 'CRED-ID-12345',
-    credentialUrl: 'https://aws.amazon.com/certification/',
+    credentialUrl: 'https://www.credly.com/badges/96aa67ab-19cf-47c9-8342-c7dd7840f4b3/linked_in_profile',
   },
   {
     title: 'Meta Front-End Developer Professional Certificate',
